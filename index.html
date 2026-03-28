@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulación Taller de Café</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body {
+}
+.w{font-family:'Courier New',monospace;background:#f5f5f3;padding:8px;   width: min(100%, 892px);
+}
+.tb{background:#1F4E79;color:white;padding:8px 14px;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold}
+.sb{display:flex;gap:4px;padding:6px 0}
+.s{flex:1;padding:6px 4px;border:2px solid #ccc;border-radius:4px;background:#f8f8f8;font-size:18px;font-family:'Courier New',monospace;cursor:pointer;text-align:center;transition:all .2s}
+.s.active{background:#1F4E79;color:white;border-color:#1F4E79}
+.s.done{background:#2E7D32;color:white;border-color:#2E7D32}
+.cw{border:2px solid #aaa;border-radius:0 0 6px 6px;overflow:hidden;background:white}
+.ct{display:flex;gap:6px;padding:8px 0;flex-wrap:wrap;align-items:center; margin-top: -6%}
+.b{padding:7px 10px;border:2px solid transparent;border-radius:4px;font-family:'Courier New',monospace;font-size:18px;font-weight:bold;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.pb{background:#CFD8DC;color:#37474F;border-color:#90A4AE}
+.pb:hover{background:#B0BEC5}
+.br{background:#C62828;color:white;border-color:#C62828}.br:hover{background:#B71C1C}
+.bl{background:#1565C0;color:white;border-color:#1565C0}.bl:hover{background:#0D47A1}
+.bgr{background:#546E7A;color:white;border-color:#546E7A}.bgr:hover{background:#37474F}
+.st{padding:6px 12px;border-radius:4px;font-size:14px;font-family:'Courier New',monospace; color: #000;}
+.i{background:#E0E0E0;color:#424242}
+.r{background:#E8F5E9;color:#1B5E20;border:1px solid #A5D6A7}
+.e{background:#FFEBEE;color:#B71C1C;border:1px solid #EF9A9A}
+.d{background:#E3F2FD;color:#0D47A1;border:1px solid #90CAF9}
+.main{min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1%;
+}
+@keyframes flowdash{to{stroke-dashoffset:-24}}
+@keyframes flowpulse{0%,100%{opacity:.4}50%{opacity:1}}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="w">
+<div class="tb">
+  <span>SIMULACION — SEMI-AUTOMATIZACION TALLER DE CAFÉ</span>
+  <span style="font-size:11px;opacity:.8">ISO 1219-1</span>
+</div>
+<div class="sb">
+  <div class="s active" id="sb1">1. SECADO<br><small>Motor M1</small></div>
+  <div class="s" id="sb2">2. PELADO<br><small>Motor M2</small></div>
+  <div class="s" id="sb3">3. TOSTADO<br><small>C1 + M3</small></div>
+</div>
+<div class="cw">
+<svg width="100%" viewBox="0 0 680 460" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="680" height="460" fill="white"/>
+
+<!-- UNIDAD DE PODER -->
+<rect x="6" y="6" width="668" height="108" rx="6" fill="white" stroke="#1565C0" stroke-width="1.5"/>
+<rect x="6" y="6" width="668" height="24" rx="6" fill="#1F4E79"/>
+<rect x="6" y="18" width="668" height="12" fill="#1F4E79"/>
+<text font-size="11" font-weight="bold" fill="white" text-anchor="middle" x="340" y="22" font-family="'Courier New',monospace">UNIDAD DE PODER HIDRAULICA — circuito abierto</text>
+<rect x="14" y="38" width="66" height="55" rx="4" fill="#ECEFF1" stroke="#607D8B" stroke-width="1.2"/>
+<text font-size="9" font-weight="bold" fill="#263238" text-anchor="middle" x="47" y="55" font-family="'Courier New',monospace">MOTOR</text>
+<text font-size="8" fill="#455A64" text-anchor="middle" x="47" y="66" font-family="'Courier New',monospace">ELECTRICO</text>
+<text font-size="7" fill="#78909C" text-anchor="middle" x="47" y="77" font-family="'Courier New',monospace">1HP/110V</text>
+<text font-size="7" fill="#78909C" text-anchor="middle" x="47" y="87" font-family="'Courier New',monospace">1450 rpm</text>
+<line x1="80" y1="62" x2="94" y2="62" stroke="#607D8B" stroke-width="2" marker-end="url(#arb)"/>
+<circle cx="110" cy="62" r="22" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.8"/>
+<polygon points="96,54 128,62 96,70" fill="#1565C0"/>
+<text font-size="8" font-weight="bold" fill="#0D47A1" text-anchor="middle" x="110" y="95" font-family="'Courier New',monospace">BOMBA P1</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="110" y="105" font-family="'Courier New',monospace">2L/min</text>
+<line x1="132" y1="62" x2="146" y2="62" stroke="#1565C0" stroke-width="2" marker-end="url(#arb)"/>
+<rect x="150" y="40" width="44" height="44" rx="3" fill="white" stroke="#F57F17" stroke-width="1.8"/>
+<line x1="156" y1="46" x2="188" y2="78" stroke="#F57F17" stroke-width="1.8"/>
+<line x1="156" y1="78" x2="188" y2="46" stroke="#F57F17" stroke-width="1.8"/>
+<text font-size="8" font-weight="bold" fill="#E65100" text-anchor="middle" x="172" y="95" font-family="'Courier New',monospace">VALV. ALIVIO</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="172" y="105" font-family="'Courier New',monospace">80 bar max</text>
+<line x1="194" y1="62" x2="208" y2="62" stroke="#1565C0" stroke-width="2" marker-end="url(#arb)"/>
+<rect x="212" y="38" width="44" height="48" rx="3" fill="white" stroke="#607D8B" stroke-width="1.2"/>
+<rect x="216" y="42" width="36" height="14" rx="2" fill="#E3F2FD"/>
+<line x1="216" y1="56" x2="252" y2="56" stroke="#90A4AE" stroke-width="1"/>
+<line x1="234" y1="56" x2="234" y2="82" stroke="#1565C0" stroke-width="1" stroke-dasharray="3 2" opacity=".5"/>
+<text font-size="9" font-weight="bold" fill="#263238" text-anchor="middle" x="234" y="52" font-family="'Courier New',monospace">T1</text>
+<text font-size="8" font-weight="bold" fill="#37474F" text-anchor="middle" x="234" y="95" font-family="'Courier New',monospace">DEPOSITO T1</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="234" y="105" font-family="'Courier New',monospace">aceite ISO VG46</text>
+<rect x="272" y="40" width="44" height="44" rx="3" fill="white" stroke="#607D8B" stroke-width="1.2"/>
+<line x1="278" y1="46" x2="310" y2="78" stroke="#607D8B" stroke-width="1.5"/>
+<line x1="278" y1="78" x2="310" y2="46" stroke="#607D8B" stroke-width="1.5"/>
+<text font-size="8" font-weight="bold" fill="#37474F" text-anchor="middle" x="294" y="95" font-family="'Courier New',monospace">FILTRO F2</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="294" y="105" font-family="'Courier New',monospace">10 mic.</text>
+<line x1="328" y1="30" x2="328" y2="112" stroke="#E0E0E0" stroke-width="1"/>
+<text font-size="8" font-weight="bold" fill="#1565C0" x="338" y="46" font-family="'Courier New',monospace">LINEA DE PRESION →</text>
+<text font-size="8" fill="#00" x="338" y="58" font-family="'Courier New',monospace">fluido a presion hacia las 3 estaciones</text>
+<line id="flow-main" x1="336" y1="70" x2="660" y2="70" stroke="#1565C0" stroke-width="4" stroke-dasharray="12 6" opacity=".3"/>
+<polygon id="flow-arrow" points="656,64 670,70 656,76" fill="#1565C0" opacity=".3"/>
+<circle id="dp1" cx="420" cy="70" r="5" fill="#1565C0" opacity=".3"/>
+<circle id="dp2" cx="530" cy="70" r="5" fill="#1565C0" opacity=".3"/>
+<circle id="dp3" cx="650" cy="70" r="5" fill="#1565C0" opacity=".3"/>
+<line id="fd1" x1="420" y1="70" x2="420" y2="118" stroke="#1565C0" stroke-width="2" stroke-dasharray="6 4" opacity=".3"/>
+<line id="fd2" x1="530" y1="70" x2="530" y2="118" stroke="#1565C0" stroke-width="2" stroke-dasharray="6 4" opacity=".3"/>
+<line id="fd3" x1="650" y1="70" x2="650" y2="118" stroke="#1565C0" stroke-width="2" stroke-dasharray="6 4" opacity=".3"/>
+<text font-size="8" fill="#000" x="338" y="104" font-family="'Courier New',monospace">← retorno al deposito via filtro F2</text>
+
+<!-- Divisores -->
+<line x1="248" y1="126" x2="248" y2="360" stroke="#EEEEEE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="462" y1="126" x2="462" y2="360" stroke="#EEEEEE" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+<!-- Highlights -->
+<rect id="h1" x="8"   y="124" width="232" height="228" rx="6" fill="#E3F2FD" opacity=".4" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6 3"/>
+<rect id="h2" x="256" y="124" width="198" height="228" rx="6" fill="none"    opacity="0"  stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6 3"/>
+<rect id="h3" x="470" y="124" width="202" height="228" rx="6" fill="none"    opacity="0"  stroke="#F57F17" stroke-width="1.5" stroke-dasharray="6 3"/>
+
+<!-- ═══════════════════════════════════
+     EST 1 — SECADO
+     Patas largas: y=220..360 (140px de alto)
+     Base: y=344
+     Motor M1: cy=310 (entre las patas, encima de la base)
+     Eje: y=200..310 (desde bandeja hasta motor)
+     Bandeja: cy=188
+     ═══════════════════════════════════ -->
+
+<!-- Patas largas -->
+<rect x="94"  y="220" width="14" height="140" fill="#607D8B" rx="2"/>
+<rect x="156" y="220" width="14" height="140" fill="#607D8B" rx="2"/>
+<!-- Travesaño superior entre patas -->
+<rect x="90"  y="220" width="84" height="10" rx="2" fill="#78909C"/>
+<!-- Base inferior -->
+<rect x="60"  y="344" width="144" height="16" rx="2" fill="#78909C"/>
+<!-- Pies -->
+<rect x="56"  y="356" width="30" height="6" rx="2" fill="#546E7A"/>
+<rect x="178" y="356" width="30" height="6" rx="2" fill="#546E7A"/>
+
+<!-- Motor M1 — montado entre las patas, encima de la base -->
+<circle cx="132" cy="300" r="26" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.8"/>
+<polygon points="116,289 150,300 116,311" fill="#1565C0"/>
+<text font-size="10" font-weight="bold" fill="#0D47A1" text-anchor="middle" x="132" y="303" font-family="'Courier New',monospace">M1</text>
+
+<!-- Eje del motor a la bandeja -->
+<rect x="128" y="210" width="8" height="90" fill="#455A64" rx="1"/>
+
+<!-- Bandeja giratoria — cy=188 -->
+<g id="bg" style="transform-origin:132px 188px">
+  <ellipse cx="132" cy="188" rx="68" ry="18" fill="#B0BEC5" stroke="#78909C" stroke-width="1.5"/>
+  <line x1="68"  y1="188" x2="196" y2="188" stroke="#90A4AE" stroke-width="1"/>
+  <line x1="132" y1="172" x2="132" y2="204" stroke="#90A4AE" stroke-width="1"/>
+</g>
+
+<!-- Granos -->
+<g id="g1">
+  <circle cx="112" cy="181" r="4"   fill="#6D4C41"/>
+  <circle cx="124" cy="177" r="4"   fill="#795548"/>
+  <circle cx="138" cy="179" r="4"   fill="#6D4C41"/>
+  <circle cx="150" cy="183" r="4"   fill="#4E342E"/>
+  <circle cx="118" cy="191" r="3.5" fill="#795548"/>
+  <circle cx="142" cy="190" r="3.5" fill="#6D4C41"/>
+  <circle cx="132" cy="185" r="3"   fill="#5D4037"/>
+</g>
+
+<!-- Flechas rotacion -->
+<g id="r1" opacity="0">
+  <path d="M86 180 A50 13 0 0 1 178 180" fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M178 196 A50 13 0 0 1 86 196"  fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#ar)"/>
+</g>
+
+<!-- Labels EST1 -->
+<text font-size="8" font-weight="bold" fill="#1565C0" text-anchor="middle" x="132" y="144" font-family="'Courier New',monospace">Bandeja giratoria</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="132" y="155" font-family="'Courier New',monospace">acero inox. Ø60cm</text>
+<text font-size="8" font-weight="bold" fill="#1565C0" text-anchor="middle" x="55" y="305" font-family="'Courier New',monospace">Motor hid. M1</text>
+<text font-size="7" fill="#fff" text-anchor="middle" x="132" y="354" font-family="'Courier New',monospace">10-30 rpm  |  baja velocidad</text>
+
+<line id="l1" x1="420" y1="118" x2="158" y2="300" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6 3" opacity=".3"/>
+
+<!-- EST 2 PELADO (sin cambios) -->
+<rect x="262" y="310" width="192" height="50" rx="3" fill="#78909C" stroke="#546E7A" stroke-width="1"/>
+<polygon points="311,146 385,146 373,170 323,170" fill="#B0BEC5" stroke="#78909C" stroke-width="1.5"/>
+<text font-size="7" fill="#37474F" text-anchor="middle" x="349" y="163" font-family="'Courier New',monospace">TOLVA</text>
+<rect x="292" y="174" width="114" height="76" rx="8" fill="#B0BEC5" stroke="#78909C" stroke-width="2"/>
+<line x1="306" y1="174" x2="306" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<line x1="320" y1="174" x2="320" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<line x1="334" y1="174" x2="334" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<line x1="348" y1="174" x2="348" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<line x1="362" y1="174" x2="362" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<line x1="376" y1="174" x2="376" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<line x1="390" y1="174" x2="390" y2="250" stroke="#90A4AE" stroke-width="1"/>
+<rect x="296" y="252" width="106" height="13" fill="#CFD8DC" stroke="#78909C" stroke-width="1"/>
+<line x1="307" y1="252" x2="307" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<line x1="321" y1="252" x2="321" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<line x1="335" y1="252" x2="335" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<line x1="349" y1="252" x2="349" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<line x1="363" y1="252" x2="363" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<line x1="377" y1="252" x2="377" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<line x1="391" y1="252" x2="391" y2="265" stroke="#90A4AE" stroke-width="1"/>
+<g id="ca" opacity="0">
+  <circle cx="309" cy="274" r="2" fill="#D7CCC8"/>
+  <circle cx="326" cy="280" r="2" fill="#BCAAA4"/>
+  <circle cx="344" cy="276" r="2" fill="#D7CCC8"/>
+  <circle cx="360" cy="280" r="2" fill="#A1887F"/>
+  <circle cx="376" cy="274" r="2" fill="#D7CCC8"/>
+</g>
+<g id="g2">
+  <circle cx="310" cy="200" r="4"   fill="#6D4C41"/>
+  <circle cx="326" cy="192" r="4"   fill="#795548"/>
+  <circle cx="342" cy="204" r="4"   fill="#4E342E"/>
+  <circle cx="358" cy="194" r="4"   fill="#6D4C41"/>
+  <circle cx="374" cy="202" r="4"   fill="#795548"/>
+  <circle cx="318" cy="218" r="3.5" fill="#5D4037"/>
+  <circle cx="334" cy="210" r="3.5" fill="#6D4C41"/>
+  <circle cx="350" cy="218" r="3.5" fill="#795548"/>
+</g>
+<g id="r2" opacity="0">
+  <path d="M298 168 A54 9 0 0 1 398 168" fill="none" stroke="#1565C0" stroke-width="2" marker-end="url(#ar)"/>
+</g>
+<circle cx="349" cy="294" r="18" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.5"/>
+<polygon points="334,286 364,294 334,302" fill="#1565C0"/>
+<text font-size="8" font-weight="bold" fill="#0D47A1" text-anchor="middle" x="349" y="297" font-family="'Courier New',monospace">M2</text>
+<text font-size="8" font-weight="bold" fill="#1565C0" text-anchor="middle" x="349" y="140" font-family="'Courier New',monospace">Tolva PP grado alimenticio 5L</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="349" y="273" font-family="'Courier New',monospace">malla separadora cascara/grano</text>
+<text font-size="8" font-weight="bold" fill="#1565C0" text-anchor="middle" x="349" y="334" font-family="'Courier New',monospace">Tambor friccion acero inox.</text>
+<text font-size="7" fill="#fff" text-anchor="middle" x="349" y="346" font-family="'Courier New',monospace">Motor hid. M2  |  80-150 rpm</text>
+<line id="l2" x1="530" y1="118" x2="368" y2="294" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6 3" opacity=".3"/>
+
+<!-- EST 3 TOSTADO (sin cambios) -->
+<rect x="652" y="144" width="20" height="210" rx="3" fill="#78909C" stroke="#546E7A" stroke-width="1"/>
+<rect x="650" y="142" width="24" height="12" rx="2" fill="#607D8B"/>
+<rect x="470" y="216" width="178" height="7" rx="2" fill="#90A4AE" stroke="#607D8B" stroke-width="0.8"/>
+<rect x="470" y="254" width="178" height="7" rx="2" fill="#90A4AE" stroke="#607D8B" stroke-width="0.8"/>
+<rect x="596" y="223" width="54" height="28" fill="#E3F2FD" stroke="#1565C0" stroke-width="2" rx="2"/>
+<line x1="596" y1="217" x2="596" y2="257" stroke="#1565C0" stroke-width="4"/>
+<line x1="650" y1="217" x2="650" y2="257" stroke="#1565C0" stroke-width="4"/>
+<line id="pd" x1="618" y1="223" x2="618" y2="251" stroke="#1565C0" stroke-width="6"/>
+<line id="rod" x1="596" y1="237" x2="564" y2="237" stroke="#455A64" stroke-width="4"/>
+<rect x="476" y="302" width="118" height="14" rx="3" fill="#B71C1C" stroke="#880E4F" stroke-width="1.5"/>
+<text font-size="8" fill="white" text-anchor="middle" x="535" y="313" font-family="'Courier New',monospace" font-weight="bold">QUEMADOR GAS LP</text>
+<rect x="484" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="498" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="512" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="526" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="540" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="554" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="568" y="290" width="7" height="13" rx="2" fill="#880E4F"/>
+<rect x="516" y="316" width="38" height="8" rx="3" fill="#546E7A"/>
+<line x1="535" y1="324" x2="535" y2="360" stroke="#546E7A" stroke-width="4"/>
+<g id="fl" opacity="0">
+  <polygon points="484,290 488,262 492,290" fill="#FF7043"/>
+  <polygon points="498,290 502,258 506,290" fill="#EF5350"/>
+  <polygon points="512,290 516,264 520,290" fill="#FF7043"/>
+  <polygon points="526,290 530,256 534,290" fill="#EF5350"/>
+  <polygon points="540,290 544,262 548,290" fill="#FF7043"/>
+  <polygon points="554,290 558,258 562,290" fill="#EF5350"/>
+  <polygon points="568,290 572,262 576,290" fill="#FF7043"/>
+  <polygon points="485,290 488,274 491,290" fill="#FFEE58" opacity=".95"/>
+  <polygon points="499,290 502,270 505,290" fill="#FFCC02" opacity=".95"/>
+  <polygon points="513,290 516,276 519,290" fill="#FFEE58" opacity=".95"/>
+  <polygon points="527,290 530,268 533,290" fill="#FFCC02" opacity=".95"/>
+  <polygon points="541,290 544,274 547,290" fill="#FFEE58" opacity=".95"/>
+  <polygon points="555,290 558,270 561,290" fill="#FFCC02" opacity=".95"/>
+  <polygon points="569,290 572,274 575,290" fill="#FFEE58" opacity=".95"/>
+</g>
+<ellipse id="glow" cx="535" cy="262" rx="52" ry="10" fill="#FF5722" opacity="0"/>
+<g id="bom" style="transform:translateX(0px)">
+  <ellipse cx="618" cy="234" rx="44" ry="29" fill="#ECEFF1" stroke="#1565C0" stroke-width="2"/>
+  <circle cx="604" cy="225" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <circle cx="620" cy="219" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <circle cx="634" cy="227" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <circle cx="606" cy="241" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <circle cx="632" cy="243" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <circle cx="597" cy="234" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <circle cx="641" cy="234" r="2.5" fill="none" stroke="#90A4AE" stroke-width="1.2"/>
+  <g id="g3">
+    <circle cx="610" cy="230" r="3.5" fill="#6D4C41"/>
+    <circle cx="622" cy="226" r="3.5" fill="#795548"/>
+    <circle cx="632" cy="232" r="3.5" fill="#4E342E"/>
+    <circle cx="614" cy="241" r="3"   fill="#5D4037"/>
+    <circle cx="626" cy="239" r="3"   fill="#6D4C41"/>
+  </g>
+  <circle cx="666" cy="234" r="16" fill="#FFF8E1" stroke="#F57F17" stroke-width="1.5"/>
+  <polygon points="654,227 678,234 654,241" fill="#F57F17"/>
+  <text font-size="8" font-weight="bold" fill="#E65100" text-anchor="middle" x="666" y="237" font-family="'Courier New',monospace">M3</text>
+  <line x1="661" y1="234" x2="650" y2="234" stroke="#455A64" stroke-width="2.5"/>
+  <circle cx="574" cy="234" r="4" fill="#607D8B" stroke="#455A64" stroke-width="1.5"/>
+</g>
+<g id="r3" opacity="0">
+  <path d="M582 208 A40 24 0 0 1 656 208" fill="none" stroke="#F57F17" stroke-width="2" marker-end="url(#ar)"/>
+</g>
+<g id="hint" opacity=".55">
+  <line x1="630" y1="320" x2="595" y2="320" stroke="#F57F17" stroke-width="2" marker-end="url(#ar)"/>
+  <!-- <text font-size="8" fill="#E65100" text-anchor="middle" x="583" y="295" font-family="'Courier New',monospace">C1 empuja bombo</text> -->
+</g>
+<text font-size="8" font-weight="bold" fill="#1565C0" text-anchor="middle" x="563" y="140" font-family="'Courier New',monospace">Bombo acero inox. perforado</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="563" y="152" font-family="'Courier New',monospace">Rieles guia de acero</text>
+<text font-size="8" font-weight="bold" fill="#1565C0" text-anchor="middle" x="605" y="334" font-family="'Courier New',monospace">C1 — Cilindro doble efecto</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="580" y="346" font-family="'Courier New',monospace">Ø40×300mm</text>
+<text font-size="8" font-weight="bold" fill="#E65100" text-anchor="middle" x="624" y="285
+" font-family="'Courier New',monospace">Motor M3</text>
+<text font-size="7" fill="#546E7A" text-anchor="middle" x="621" y="346" font-family="'Courier New',monospace">5-15 rpm</text>
+<line id="l3" x1="650" y1="118" x2="622" y2="223" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6 3" opacity=".3"/>
+
+<!-- FRANJA SUELO -->
+<rect x="0" y="360" width="680" height="60" fill="#9E9E9E"/>
+<line x1="0" y1="360" x2="680" y2="360" stroke="#616161" stroke-width="2"/>
+<text font-size="11" font-weight="bold" fill="white" text-anchor="middle" x="124" y="385" font-family="'Courier New',monospace">Est.1  SECADO</text>
+<text font-size="9"  fill="#fff"    text-anchor="middle" x="124" y="400" font-family="'Courier New',monospace">Motor Hid. M1</text>
+<text font-size="11" font-weight="bold" fill="white" text-anchor="middle" x="349" y="385" font-family="'Courier New',monospace">Est.2  PELADO</text>
+<text font-size="9"  fill="#fff"    text-anchor="middle" x="349" y="400" font-family="'Courier New',monospace">Motor hidraulico M2</text>
+<text font-size="11" font-weight="bold" fill="white" text-anchor="middle" x="562" y="385" font-family="'Courier New',monospace">Est.3  TOSTADO</text>
+<text font-size="9"  fill="#fff"    text-anchor="middle" x="562" y="400" font-family="'Courier New',monospace">Cilindro C1  +  Motor M3</text>
+</svg>
+</div>
+
+<div class="ct">
+  <button class="b pb" id="pb1" onclick="togPB(1)">PB1 — APAGADO</button>
+  <button class="b pb" id="pb2" onclick="togPB(2)">PB2 — APAGADO</button>
+  <button class="b br" onclick="eStop()">PARO EMERGENCIA</button>
+  <button class="b bl" onclick="nxt()">SIGUIENTE ETAPA →</button>
+  <button class="b bgr" onclick="rst()">RESET</button>
+</div>
+<div id="st" class="st i">Sistema en reposo — active PB1 y PB2 para arrancar</div>
+</div>
+</div>
+
+<script>
+let stg=1,run=false,b1=false,b2=false,aId=null,emg=false,t=0,cX=0,cT=0;
+const MAX=80;
+const G=id=>document.getElementById(id);
+const SS=(tx,cl)=>{const s=G('st');s.textContent=tx;s.className='st '+cl;};
+
+function setPBStyle(n,on){
+  const btn=G('pb'+n);
+  btn.style.backgroundColor=on?'#2E7D32':'#CFD8DC';
+  btn.style.color=on?'white':'#37474F';
+  btn.style.borderColor=on?'#1B5E20':'#90A4AE';
+  btn.style.boxShadow=on?'0 0 0 3px #A5D6A7':'none';
+  btn.textContent='PB'+n+(on?' — ENCENDIDO ✓':' — APAGADO');
+}
+function togPB(n){
+  if(emg)return;
+  if(n===1)b1=!b1;else b2=!b2;
+  setPBStyle(1,b1);setPBStyle(2,b2);
+  if(b1&&b2&&!run)go();
+  if((!b1||!b2)&&run)stop();
+}
+function resetPBs(){b1=false;b2=false;setPBStyle(1,false);setPBStyle(2,false);}
+
+function setFlow(on){
+  const op=on?'1':'.3',anim=on?'flowdash 0.6s linear infinite':'none',pulse=on?'flowpulse 0.8s ease-in-out infinite':'none';
+  ['flow-main','fd1','fd2','fd3'].forEach(id=>{const el=G(id);if(el){el.style.opacity=op;el.style.animation=anim;}});
+  ['dp1','dp2','dp3','flow-arrow'].forEach(id=>{const el=G(id);if(el){el.style.opacity=op;el.style.animation=pulse;}});
+}
+
+function go(){
+  run=true;emg=false;setFlow(true);
+  if(stg===1){
+    SS('Est.1 ACTIVA — Motor M1 ON — bandeja girando y volteando el grano','r');
+    G('r1').style.opacity='1';G('h1').style.opacity='.4';G('l1').style.opacity='1';
+    t=0;aBan();
+  }else if(stg===2){
+    SS('Est.2 ACTIVA — Motor M2 ON — tambor fricciona el grano, cascara cae por malla','r');
+    G('r2').style.opacity='1';G('ca').style.opacity='1';G('h2').style.opacity='.4';G('l2').style.opacity='1';
+    t=0;aTam();
+  }else{
+    SS('Est.3 ACTIVA — C1 acercando bombo al quemador — M3 gira para tostar uniforme','r');
+    G('fl').style.opacity='1';G('r3').style.opacity='1';G('hint').style.opacity='0';
+    G('h3').style.opacity='.4';G('l3').style.opacity='1';
+    cT=1;t=0;aCyl();aBom();
+  }
+}
+function stop(){
+  if(!run)return;run=false;cancelAnimationFrame(aId);
+  ['r1','r2','r3','ca'].forEach(x=>G(x).style.opacity='0');
+  setFlow(false);
+  if(stg===3){G('fl').style.opacity='0';G('glow').style.opacity='0';G('hint').style.opacity='.55';cT=0;aCyl();}
+  if(!emg)SS('Pausado — reactive PB1 y PB2 para continuar, o pase a siguiente etapa','i');
+}
+function eStop(){
+  emg=true;run=false;cancelAnimationFrame(aId);resetPBs();
+  ['r1','r2','r3','ca','fl'].forEach(x=>G(x).style.opacity='0');
+  G('glow').style.opacity='0';G('hint').style.opacity='.55';
+  setFlow(false);cT=0;
+  SS('PARO DE EMERGENCIA — todo detenido — pulse RESET para reanudar','e');
+}
+function nxt(){
+  if(emg){SS('Primero pulse RESET','e');return;}
+  if(run)stop();resetPBs();
+  if(stg<3){
+    G('sb'+stg).className='s done';stg++;G('sb'+stg).className='s active';
+    SS('Operario traslada el grano a Est.'+stg+' — active PB1 y PB2 para arrancar','i');
+    G('h1').style.opacity=stg===1?'.4':'0';
+    G('h2').style.opacity=stg===2?'.4':'0';
+    G('h3').style.opacity=stg===3?'.4':'0';
+    if(stg===3)G('hint').style.opacity='.55';
+  }else{G('sb3').className='s done';SS('Proceso COMPLETO — secado, pelado y tostado finalizados correctamente','d');}
+}
+function rst(){
+  emg=false;run=false;stg=1;cancelAnimationFrame(aId);resetPBs();
+  ['sb1','sb2','sb3'].forEach((x,i)=>G(x).className='s'+(i===0?' active':''));
+  ['r1','r2','r3','ca','fl'].forEach(x=>G(x).style.opacity='0');
+  G('glow').style.opacity='0';G('hint').style.opacity='.55';
+  setFlow(false);cT=0;cX=0;
+  G('bom').style.transform='translateX(0px)';G('rod').setAttribute('x2','564');
+  G('h1').style.opacity='.4';G('h2').style.opacity='0';G('h3').style.opacity='0';
+  SS('Sistema en reposo — active PB1 y PB2 para arrancar','i');
+}
+function aBan(){
+  if(!run||stg!==1)return;t+=.022;
+  G('bg').style.transform=`rotate(${Math.sin(t)*13}deg)`;
+  const gs=G('g1').children,bx=[112,124,138,150,118,142,132],by=[181,177,179,183,191,190,185];
+  for(let i=0;i<gs.length;i++){gs[i].setAttribute('cx',bx[i]+Math.sin(t*1.4+i)*1.2);gs[i].setAttribute('cy',by[i]+Math.cos(t*1.4+i)*.8);}
+  aId=requestAnimationFrame(aBan);
+}
+function aTam(){
+  if(!run||stg!==2)return;t+=.038;
+  const gs=G('g2').children,bx=[310,326,342,358,374,318,334,350],by=[200,192,204,194,202,218,210,218];
+  for(let i=0;i<gs.length;i++){gs[i].setAttribute('cx',bx[i]+Math.sin(t*1.6+i*.8)*8);gs[i].setAttribute('cy',by[i]+Math.cos(t*1.6+i*.8)*5);}
+  aId=requestAnimationFrame(aTam);
+}
+function aBom(){
+  if(!run||stg!==3)return;t+=.03;
+  const gs=G('g3').children,bx=[610,622,632,614,626],by=[230,226,232,241,239];
+  for(let i=0;i<gs.length;i++){gs[i].setAttribute('cx',bx[i]+Math.sin(t*1.3+i)*5);gs[i].setAttribute('cy',by[i]+Math.cos(t*1.3+i)*3);}
+  aId=requestAnimationFrame(aBom);
+}
+let cAId=null;
+function aCyl(){
+  cancelAnimationFrame(cAId);
+  function tick(){
+    if(cT===1&&cX<MAX)cX+=.55;else if(cT===0&&cX>0)cX-=.55;
+    G('bom').style.transform=`translateX(${-cX}px)`;
+    G('rod').setAttribute('x2',564-cX);
+    const prox=Math.max(0,(cX-40)/40);
+    G('glow').style.opacity=(prox*.65).toFixed(2);
+    if(run)G('fl').style.opacity=(.82+Math.sin(Date.now()/100)*.18).toFixed(2);
+    if((cT===1&&cX<MAX)||(cT===0&&cX>0))cAId=requestAnimationFrame(tick);
+  }
+  cAId=requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
